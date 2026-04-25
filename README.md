@@ -92,7 +92,7 @@ Status transitions affect timestamps:
 
 ## Installation
 ```bash
-git clone <repo_url>
+git clone https://github.com/OlegPastIn/drf-blog-basic-
 cd drf-blog
 python -m venv .venv
 source .venv/bin/activate
