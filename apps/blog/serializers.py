@@ -6,22 +6,22 @@ from apps.blog.models import (Category, Tag,
                               PostStatus, Post)
 
 
-class CategorySerializer(serializers.Serializer):
+class CategorySerializer(serializers.ModelSerializer):
     """
     Serializer for GET/POST/DELETE/PATCH categories operations
     """
     class Meta:
-        model = Category,
+        model = Category
         fields = ['name', 'slug', 'uuid']
 
 
-class TagSerializer(serializers.Serializer):
+class TagSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Tag,
+        model = Tag
         fields = ['name', 'slug', 'uuid']
 
 
-class PostListSerializer(serializers.Serializer):
+class PostListSerializer(serializers.ModelSerializer):
     category = CategorySerializer()
     tags = TagSerializer(many=True)
     class Meta:
@@ -29,7 +29,7 @@ class PostListSerializer(serializers.Serializer):
         fields = ['uuid', 'title', 'slug', 'status', 'category', 'tags', 'created_at']
 
 
-class PostCreateSerializer(serializers.Serializer):
+class PostCreateSerializer(serializers.ModelSerializer):
     category = serializers.PrimaryKeyRelatedField(
         queryset=Category.objects.all()
     )
@@ -62,7 +62,7 @@ class PostCreateSerializer(serializers.Serializer):
 
 
 
-class PostDetailSerializer(serializers.Serializer):
+class PostDetailSerializer(serializers.ModelSerializer):
     category = CategorySerializer(read_only=True)
     tags = TagSerializer(many=True, read_only=True)
 
