@@ -40,7 +40,7 @@ class User(AbstractBaseUser):
         verbose_name='Is active?',
         default=True
     )
-    data_joined = models.DateTimeField(
+    date_joined = models.DateTimeField(
         verbose_name='Joined data',
         auto_now_add=True
     )

@@ -23,7 +23,7 @@ class CustomUserManager(BaseUserManager):
     def create_user(self, username, email, password, **extra_fields):
         self.validate_user(username, email, password)
 
-        user = self.model(username, email, **extra_fields)
+        user = self.model(username=username, email=email, **extra_fields)
 
         user.set_password(password)
         user.save()

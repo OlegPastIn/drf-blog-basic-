@@ -32,7 +32,10 @@ class ListCreateCommentAPIView(APIView):
         responses=CommentListSerializer(many=True)
     )
     def get(self, request, *args, **kwargs):
-        comments = Comment.objects.select_related('author', 'post').filter(is_hidden=False)
+        comments = Comment.objects.select_related('author', 'post').filter(
+            post__uuid=kwargs['uuid'],
+            is_hidden=False
+        )
         serializer = CommentListSerializer(comments, many=True)
         return Response(data=serializer.data, status=status.HTTP_200_OK)
 
@@ -68,7 +71,8 @@ class DetailCommentAPIView(APIView):
     def delete(self, request, *args, **kwargs):
         comment = get_object_or_404(Comment, uuid=kwargs['uuid'])
         if comment.is_hidden:
-            raise ValueError('Comment is already hidden.')
+            return Response(data={'message': 'Comment is already hidden.'},
+                            status=status.HTTP_400_BAD_REQUEST)
         comment.is_hidden = True
         comment.hidden_at = timezone.now()
         comment.save()
